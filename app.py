@@ -30,8 +30,8 @@ MODEL_NAMES = {
     "ML5": "Stacking",
     "ML6": "Полносвязная сеть Keras",
 }
-AUTHOR = "[Впишите ФИО]"
-GROUP = "[Впишите учебную группу]"
+AUTHOR = "Селиневич Матвей Артёмович"
+GROUP = "ФИТ-241"
 TOPIC = "Разработка веб-приложения для инференса моделей ML и анализа данных"
 
 
@@ -140,12 +140,9 @@ def author_page():
         st.caption("Прогноз температуры технологического процесса по данным AI4I 2020.")
     with photo:
         image = ROOT / "photo.jpg"
-        if image.is_file():
-            st.image(str(image), caption="Фото разработчика", width=260)
-        else:
-            with st.container(border=True):
-                st.markdown("**Цветная фотография**")
-                st.caption("Место для фотографии разработчика.")
+        if not image.is_file():
+            image = ROOT / "photo_placeholder.png"
+        st.image(str(image), caption="Фото разработчика", width=260)
 
 
 def dataset_page():
