@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 import streamlit as st
+from matplotlib.colors import LinearSegmentedColormap
 
 ROOT = Path(__file__).resolve().parent
 MODELS = ROOT / "models"
@@ -213,12 +214,15 @@ def charts_page():
             plt.close(fig)
             st.caption("Тип L составляет 60% набора. Примеры типа H встречаются реже всего.")
 
-    st.subheader("Матрица корреляций Пирсона")
+    st.subheader("Матрица корреляций")
     columns = [FEATURES[1], TARGET, *FEATURES[2:]]
     labels = ["Воздух", "Процесс", "Скорость", "Момент", "Износ"]
     corr = data[columns].corr()
     fig, ax = plt.subplots(figsize=(9, 4.5), layout="constrained")
-    heatmap = ax.imshow(corr, cmap="BrBG", vmin=-1, vmax=1, aspect="auto")
+    palette = LinearSegmentedColormap.from_list(
+        "correlation", ["#b42336", "#ffffff", "#00675b"]
+    )
+    heatmap = ax.imshow(corr, cmap=palette, vmin=-1, vmax=1, aspect="auto")
     ax.set_xticks(range(len(labels)), labels)
     ax.set_yticks(range(len(labels)), [LABELS[FEATURES[1]], "Температура процесса, К",
                                      *[LABELS[name] for name in FEATURES[2:]]])
