@@ -213,6 +213,25 @@ def charts_page():
             plt.close(fig)
             st.caption("Тип L составляет 60% набора. Примеры типа H встречаются реже всего.")
 
+    st.subheader("Матрица корреляций Пирсона")
+    columns = [FEATURES[1], TARGET, *FEATURES[2:]]
+    labels = ["Воздух", "Процесс", "Скорость", "Момент", "Износ"]
+    corr = data[columns].corr()
+    fig, ax = plt.subplots(figsize=(9, 4.5), layout="constrained")
+    heatmap = ax.imshow(corr, cmap="BrBG", vmin=-1, vmax=1, aspect="auto")
+    ax.set_xticks(range(len(labels)), labels)
+    ax.set_yticks(range(len(labels)), [LABELS[FEATURES[1]], "Температура процесса, К",
+                                     *[LABELS[name] for name in FEATURES[2:]]])
+    for (row, col), value in np.ndenumerate(corr.to_numpy()):
+        ax.text(col, row, f"{value:.3f}", ha="center", va="center",
+                color="white" if abs(value) > 0.6 else "black")
+    fig.colorbar(heatmap, ax=ax, label="Коэффициент корреляции r")
+    st.pyplot(fig)
+    plt.close(fig)
+    st.caption("Температуры воздуха и процесса растут вместе (r = 0,876). "
+               "При повышении скорости вращения крутящий момент обычно снижается (r = −0,875). "
+               "Тип изделия исключён из матрицы, поскольку это категория.")
+
 
 def prediction_page():
     st.title("Прогноз температуры процесса")
